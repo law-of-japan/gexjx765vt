@@ -1,0 +1,132 @@
+schemaVersion: loj-history/v1alpha1
+record:
+  id: gexjx765vt
+  label: 大日本帝国憲法（明治二十二年二月十一日公布）
+sources:
+- id: kanpo-18890211
+  kind: promulgation
+  title: 官報 号外 明治22年2月11日（国立国会図書館デジタルコレクション pid/2944926）
+  uri: https://dl.ndl.go.jp/pid/2944926/1/4
+  glyphPreservation: preserved
+  fixed: sha256:db58bf1bf7827b30b19313d94f3b639ca52ac31fc1e191ae039f9c95b84cdbfc image/jpeg 4コマ; sha256:3eadce354ea3099b3f7c469d7f583e8ef46ac8c029b3e61acbf7158b98ea37ab image/jpeg 5コマ
+- id: kanpo-18901129
+  kind: other
+  title: 官報 号外 明治23年11月29日（国立国会図書館デジタルコレクション pid/2945480）
+  uri: https://dl.ndl.go.jp/pid/2945480/1/10
+  glyphPreservation: preserved
+  fixed: sha256:35a92c74b4b500c9c0568a375a15d662598dbe80c21dc2e50363bfddf598a736 image/jpeg 10コマ
+- id: kanpo-19461103
+  kind: promulgation
+  title: 官報 号外 昭和21年11月3日（国立国会図書館デジタルコレクション pid/2962456）
+  uri: https://dl.ndl.go.jp/pid/2962456/1/2
+  glyphPreservation: preserved
+  fixed: sha256:123e37df66c8bf1dd0cbb94423bef86a6b40865a11438e2b91b3b341edcc048d image/jpeg 2コマ; sha256:4c3036ef56794bcac27fc27636a76b8a8908382d24f9c58869013cdee0242d6a image/jpeg 11コマ
+- id: ndl-hourei
+  kind: index
+  title: 国立国会図書館 日本法令索引 大日本帝国憲法の法令沿革（2026年12月26日閲覧）
+  uri: https://hourei.ndl.go.jp/simple/detail?lawId=0000001000
+  fixed: docs/sources/ndl-hourei-0000001000-2026-12-26.html SHA-256 62446915c2f5d27c744e2a9b6d65a53be2e1396840b7cdfd03f603e3b2394c6b
+relations:
+- id: rel-constitution-1946
+  type: totallyRevises
+  from:
+    id: 19461103-constitution
+    label: 日本国憲法（昭和二十一年十一月三日公布）
+  promulgated:
+    state: date
+    value: '1946-11-03'
+    raw: 昭和二十一年十一月三日
+    precision: day
+    evidence:
+    - source: kanpo-19461103
+      locator: 2コマ 1頁 上諭の日付
+    verification:
+      state: confirmed
+  evidence:
+  - source: kanpo-19461103
+    locator: 2コマ 1頁 上諭「帝國憲法第七十三條による帝國議會の議決を經た帝國憲法の改正を裁可し」
+  - source: ndl-hourei
+    locator: 2. 法令沿革（全改： 昭和21年11月3日憲法）
+  verification:
+    state: confirmed
+  status: active
+  items:
+  - id: i1
+    scope:
+      text: 全部
+    effective:
+      state: derived
+      raw: この憲法は、公布の日から起算して六箇月を經過した日から、これを施行する。
+      rule: 公布の日から起算して六箇月を經過した日から、これを施行する。
+      calc:
+        op: afterElapsed
+        unit: month
+        count: 6
+      base:
+        state: date
+        value: '1946-11-03'
+        raw: 昭和二十一年十一月三日
+        precision: day
+        evidence:
+        - source: kanpo-19461103
+          locator: 2コマ 1頁 上諭の日付
+        verification:
+          state: confirmed
+      value: '1947-05-03'
+      evidence:
+      - source: kanpo-19461103
+        locator: 11コマ 19頁 第100条第1項
+      verification:
+        state: confirmed
+    evidence:
+    - source: kanpo-19461103
+      locator: 2コマ 1頁 上諭
+    - source: ndl-hourei
+      locator: 2. 法令沿革（全改： 昭和21年11月3日憲法）
+    verification:
+      state: confirmed
+revisions:
+- id: mq9mmznp
+  label: 制定時（本文は未収録）
+  origin: coverageStart
+  effective:
+    state: derived
+    raw: 帝國議會ハ明治二十三年ヲ以テ之ヲ召集シ議會開會ノ時ヲ以テ此ノ憲法ヲシテ有効ナラシムルノ期トスヘシ
+    rule: 議會開會ノ時ヲ以テ此ノ憲法ヲシテ有効ナラシムルノ期トスヘシ
+    calc:
+      op: sameDay
+    base:
+      state: date
+      value: '1890-11-29'
+      raw: 明治二十三年十一月二十九日
+      precision: day
+      evidence:
+      - source: kanpo-18901129
+        locator: 10コマ 帝國議會欄「本日帝國議會開會式ニ」、号外の日付
+      verification:
+        state: confirmed
+    value: '1890-11-29'
+    evidence:
+    - source: kanpo-18890211
+      locator: 4コマ 1頁 上諭
+    - source: ndl-hourei
+      locator: 題名の欄（明治23年11月29日施行）
+    verification:
+      state: confirmed
+  applicability:
+    state: unsurveyed
+  text:
+    status: absent
+  status: active
+termination:
+- type: totallyRevised
+  relation: rel-constitution-1946
+coverage:
+  state: unconfirmed
+  surveyed:
+  - text: 日本法令索引の法令沿革は、昭和21年11月3日憲法による全部改正の1件だけを挙げる。
+    evidence:
+    - source: ndl-hourei
+      locator: 2. 法令沿革（1件）
+  knownGaps:
+  - text: 本文を収録していない。このリポジトリは、日本国憲法による全部改正の関係を記録するために設けた。
